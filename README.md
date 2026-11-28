@@ -124,7 +124,7 @@ client/src/
 En orden de prioridad:
 
 1. **Cambio de contraseña**, con clave temporal por árbitro. Hoy no existe y todos los árbitros comparten la clave inicial, así que uno podría entrar como otro.
-2. **Base de datos real** (SQLite o PostgreSQL). El archivo JSON sirve para una sola instancia. En un hosting con disco temporal se pierde en cada despliegue. Mientras tanto, haz copias de `data/db.json`.
+2. **Base de datos real** (SQLite o PostgreSQL). El archivo JSON sirve para una sola instancia. En un hosting con disco temporal se pierde en cada despliegue.
 3. **Cierre de mes**: congelar la liquidación, registrar quién cobró y cuándo, y manejar ajustes o descuentos.
 4. **Bitácora** de quién asignó, quitó o cambió un estado. Ayuda cuando hay reclamos por pagos.
 5. **Borrador y publicar jornada**, para que los árbitros no vean una programación a medias.
@@ -133,8 +133,3 @@ En orden de prioridad:
 8. **PWA** para instalarla en el celular y consultar la agenda con mala señal, y luego avisos de turnos nuevos.
 9. **Excepciones repetidas** ("todos los martes antes de las 5").
 
-## Antes de publicar
-
-Usa HTTPS (sin él, el botón de WhatsApp muestra el texto para copiarlo a mano). Define `NODE_ENV=production`, `JWT_SECRET`, `ADMIN_PASSWORD`, `ARBITRO_PASSWORD` y `CORS_ORIGIN`. Si la web y la API quedan en dominios distintos, compila el cliente con `VITE_API_URL=https://tu-api/api`. El hosting debe responder `index.html` en todas las rutas del cliente.
-
-El límite de intentos de acceso vive en memoria y es básico. Detrás de un proxy hay que configurar la IP real. El token se guarda en `localStorage`.
